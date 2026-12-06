@@ -7,18 +7,6 @@
   ],
   "schedule": ["before 6am on monday"],
   "labels": ["dependencies"],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "Keep the app version in lockstep with the Vaultwarden image tag",
-      "managerFilePatterns": ["/^vaultwarden/config\\.yaml$/"],
-      "matchStrings": ["version: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)(?:\\.\\d+)?\""],
-      "depNameTemplate": "docker.io/vaultwarden/server",
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$",
-      "autoReplaceStringTemplate": "version: \"{{{newValue}}}\""
-    }
-  ],
   "packageRules": [
     {
       "description": "GitHub Actions: one grouped PR, merged automatically once CI passes",
@@ -27,18 +15,9 @@
       "automerge": true
     },
     {
-      "description": "Vaultwarden: Dockerfile tag + digest and config.yaml version in one PR",
+      "description": "Vaultwarden: kept current by the Sync Vaultwarden workflow (.github/workflows/sync-vaultwarden.yaml), which also writes the CHANGELOG. See RELEASING.md.",
       "matchPackageNames": ["docker.io/vaultwarden/server"],
-      "groupName": "Vaultwarden",
-      "prBodyNotes": [
-        "Before merging: add a `## <new version>` section to `vaultwarden/CHANGELOG.md` (the version check fails until you do), and read the Vaultwarden release notes for config changes. See RELEASING.md."
-      ]
-    },
-    {
-      "description": "Vaultwarden in the Dockerfile: stay on the -alpine variant",
-      "matchManagers": ["dockerfile"],
-      "matchPackageNames": ["docker.io/vaultwarden/server"],
-      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<compatibility>alpine)$"
+      "enabled": false
     },
     {
       "description": "Tailscale, cloudflared and jq: one grouped PR; needs a packaging revision",
