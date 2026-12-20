@@ -1,5 +1,5 @@
 name: Vaultwarden
-version: "1.37.5"
+version: "1.38.0"
 slug: vaultwarden
 description: >-
   Vaultwarden, the lightweight Bitwarden-compatible server, with optional
