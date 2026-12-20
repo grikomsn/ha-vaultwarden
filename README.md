@@ -22,7 +22,7 @@ Install app → ⋮ → Repositories**, then install **Vaultwarden**.
 
 | App | Description |
 | --- | --- |
-| [Vaultwarden](vaultwarden/) | Vaultwarden 1.37.5 with built-in cloudflared and Tailscale. [Docs](vaultwarden/DOCS.md) |
+| [Vaultwarden](vaultwarden/) | Vaultwarden 1.38.0 with built-in cloudflared and Tailscale. [Docs](vaultwarden/DOCS.md) |
 
 ## How it fits together
 
